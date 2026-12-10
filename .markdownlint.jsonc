@@ -1,0 +1,9 @@
+{
+  // Documentation lint rules. Table alignment and line length are not enforced:
+  // tables are edited by hand and long table cells are intentional.
+  "default": true,
+  "MD013": false,
+  "MD024": { "siblings_only": true },
+  "MD033": false,
+  "MD060": false
+}
