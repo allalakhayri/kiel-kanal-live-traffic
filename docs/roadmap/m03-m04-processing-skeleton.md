@@ -350,7 +350,7 @@ Principle: *secure supply chain by default*.
 **2. Scope.** Multi-stage Dockerfiles (`apps/*/Dockerfile`) using Spring Boot layered jars; a minimal JRE
 runtime; UID 10001; `JAVA_TOOL_OPTIONS` defaults; `web`: nginx-unprivileged with a CSP and security
 headers. `docker buildx` for linux/amd64 + linux/arm64. Compose profile `app` runs the full stack.
-CI: build on PRs (no push); on `main`, push to GHCR with `sha-<short>` tags; Trivy scan (fail on fixable
+CI: build on PRs (no push); on `develop` and `main`, push to GHCR with `sha-<short>` tags; Trivy scan (fail on fixable
 HIGH/CRITICAL); SBOM (CycloneDX) as a build artefact; Dependabot `docker`.
 
 **3. Decisions.** Dockerfile vs Buildpacks (see [08 §3](../architecture/08-deployment-and-cost.md)).
@@ -391,7 +391,7 @@ expected API state out. Principle: *test the system the way it runs*.
 Assertions poll the API (timeout 3 min): the expected vessel count, a specific pseudo-MMSI's final
 position within 10 m, and `meta.feed.mode == REPLAY`. One **Playwright** smoke test: the web page loads and
 at least one vessel feature is rendered (queried via the MapLibre API in the page). On failure,
-container logs are uploaded as CI artefacts. Runs on `main` and nightly, and on PRs labelled `e2e`.
+container logs are uploaded as CI artefacts. Runs on `develop`, on release PRs into `main`, nightly, and on PRs labelled `e2e`.
 
 **3. Decisions.** Expectations derived from the fixture (the golden approach) and recomputed by a script when
 the fixture changes. **Avoid:** fixed sleeps (poll with a timeout); asserting on wall-clock times; brittle UI selectors.
@@ -402,7 +402,7 @@ the fixture changes. **Avoid:** fixed sleeps (poll with a timeout); asserting on
 - [ ] The E2E passes in CI in < 6 min.
 - [ ] Failure artefacts (logs) are attached on a forced failure.
 
-**6. DoD+.** Branch protection: the E2E is required on `main` merges (or nightly with an alert, if too slow).
+**6. DoD+.** Branch protection: the E2E is required on release PRs into `main` and runs after every merge into `develop` (or nightly with an alert, if too slow).
 
 **7. Documentation.** "How to run E2E locally" in `docs/development.md`.
 

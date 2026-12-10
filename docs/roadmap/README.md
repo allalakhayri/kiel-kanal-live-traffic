@@ -12,7 +12,9 @@
 4. **Schema evolution is shown, not avoided.** The database starts small (PR 14) and grows through
    migrations (PR 28, PR 31).
 5. **Infrastructure last, but never untested.** Every infrastructure PR has automated validation.
-6. **Every PR leaves `main` releasable:** green CI, a working `docker compose up`, updated docs.
+6. **Every PR leaves `develop` releasable:** green CI, a working `docker compose up`, updated docs.
+   PRs merge into `develop`; `main` receives release PRs, typically one per checkpoint (A–F), each tagged
+   `v0.x.0`.
 
 ## 2. Milestones
 

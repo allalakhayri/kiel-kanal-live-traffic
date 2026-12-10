@@ -186,7 +186,7 @@ public subnet and the controls that make it acceptable.
 verifies them, and rolls back on failure. Principle: *continuous delivery with automated
 verification and safe rollback*.
 
-**2. Scope.** `release.yml` on `v*` tags: build + full tests; push images to ECR (`ci-push`) and
+**2. Scope.** `release.yml` on `v*` tags (created on `main` after a release PR from `develop`): build + full tests; push images to ECR (`ci-push`) and
 record the **digests**; Trivy gate; SBOM attached to the GitHub Release; package the Helm chart and push
 it as an **OCI artifact to ECR**; deploy via `ssm send-command` (`ci-deploy`), which runs
 `helm upgrade --install --atomic --timeout 10m` with the image digests and `values-aws.yaml` on the

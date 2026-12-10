@@ -34,7 +34,7 @@ A PR is done when **all** of the following hold. PR specs list only the addition
 **Process**
 - [ ] Self-review done after a break; Staff review comments resolved.
 - [ ] The acceptance criteria from the spec are copied into the PR and ticked with evidence.
-- [ ] `main` is releasable after merge (compose up works; E2E green on main).
+- [ ] `develop` is releasable after merge (compose up works; E2E green on `develop`).
 
 ## 2. Production-readiness checklist (final, Checkpoint F)
 

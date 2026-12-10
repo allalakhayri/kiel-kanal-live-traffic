@@ -1,6 +1,7 @@
 # Engineering Workflow
 
-How work moves from idea to `main`, written to match how professional teams work, scaled to one person.
+How work moves from idea to `develop` and then to a release on `main`, written to match how professional
+teams work, scaled to one person.
 
 ## 1. Flow
 
@@ -11,11 +12,16 @@ flowchart LR
   C --> D[Draft PR early<br/>CI runs]
   D --> S[Self-review after a break<br/>+ mentor review]
   S --> R[Ready for review<br/>checklist complete]
-  R --> M[Squash merge<br/>PR title = commit message]
-  M --> V[main green<br/>E2E + images]
+  R --> M[Squash merge into develop<br/>PR title = commit message]
+  M --> V[develop green<br/>E2E + images]
+  V --> RP[Release PR<br/>develop → main]
+  RP --> T[Tag vX.Y.Z on main<br/>release pipeline]
 ```
 
-- **Trunk-based development:** `main` is always releasable. Branches live ≤ 3 days. Integrate continuously.
+- **Two long-lived branches:** `develop` is the integration branch that every feature PR targets; `main`
+  holds released code only and changes only through release PRs (and hotfixes). Feature branches start
+  from `develop`, live ≤ 3 days and integrate continuously.
+- **`develop` is always releasable:** green CI, a working `docker compose up`, updated docs.
 - **Draft PRs early:** CI feedback starts on the first push, and the PR description is written while the context is fresh.
 - **Review with fresh eyes:** re-read your own diff the next day before marking it ready. Then ask
   your mentor (me) for a Staff-level review using the checklist in §5.
@@ -38,9 +44,16 @@ Commit body: *why* the change is needed, not *what* changed (the diff shows that
 
 ## 3. Merge strategy
 
-- **Squash merge only**, linear history, the branch is deleted after merge.
-- Required checks (branch protection): build + tests, the PR-title lint, gitleaks, dependency review, and the
-  path-specific checks (Helm, Terraform, web) when those paths change.
+| Change | From → into | Merge method |
+|--------|-------------|--------------|
+| Feature, fix, docs, infra PR | `<type>/<nn>-<slug>` → `develop` | **Squash merge**, branch deleted after merge |
+| Release (at each checkpoint, or when something is worth deploying) | `develop` → `main` | **Merge commit** (not squash, so `main` and `develop` keep a shared history), then tag `vX.Y.Z` on `main` |
+| Hotfix for a released bug | `hotfix/<slug>` from `main` → `main` | Squash merge, tag a patch release, then merge `main` back into `develop` |
+
+- `develop` is the repository's **default branch**, so new PRs target it automatically.
+- Branch protection on **both** branches: PR required, no direct pushes, no force pushes. Required checks
+  on `develop`: build + tests, the PR-title lint, gitleaks, dependency review, and the path-specific checks
+  (Helm, Terraform, web) when those paths change. `main` additionally requires the E2E run.
 - **PR size:** aim for ≤ 400 changed lines of production code (tests, fixtures and golden files
   excluded). If larger, split it: refactor first (a separate PR), then the feature.
 - Refactoring is never mixed with behaviour changes in one PR.

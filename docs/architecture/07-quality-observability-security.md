@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart TB
-  E2E["E2E: Compose stack + replay fixture → API assertions + 1 Playwright smoke<br/>(few, slow, on main/nightly)"]
+  E2E["E2E: Compose stack + replay fixture → API assertions + 1 Playwright smoke<br/>(few, slow, on develop/release/nightly)"]
   INT["Integration: Testcontainers Kafka / PostGIS / Toxiproxy<br/>projectors, migrations, queries, ingestion against stub WS server"]
   TOPO["Topology: Kafka Streams TopologyTestDriver + golden-file replay"]
   UNIT["Unit: pure Kotlin domain + geo (JUnit 5, property-based tests)<br/>the bulk of the tests"]
@@ -24,7 +24,7 @@ flowchart TB
 | **Scenario DSL** (`libs/domain` testFixtures) | Synthetic tracks for edge cases that real data rarely contains | See A.3 |
 | **Testcontainers** | `postgis/postgis` (migrations, repositories, queries), Kafka KRaft (EOS, restore, projector idempotency), Toxiproxy (fault injection) | Singleton containers per JVM for speed. Pinned image tags. Tests tagged `@Tag("integration")`. |
 | **API tests** | `@WebMvcTest` slices for controllers and validation. `@SpringBootTest` + Testcontainers for end-to-end request → SQL. | OpenAPI spec snapshot compared to the committed file |
-| **Contract tests** | JSON Schema validation of every produced event in topology tests; consumer tolerance tests (unknown fields, unknown enum values); schema compatibility check against `main` | Same-repo producers and consumers, so no Pact broker needed |
+| **Contract tests** | JSON Schema validation of every produced event in topology tests; consumer tolerance tests (unknown fields, unknown enum values); schema compatibility check against the base branch (`develop`) | Same-repo producers and consumers, so no Pact broker needed |
 | **E2E** | `docker compose --profile e2e up` → ingestion in replay mode → wait until the API reports the expected lock queue and transit count | Fixed fixture, fixed expectations, timeout 5 min |
 | **Reliability** | Toxiproxy cuts the WebSocket, Kafka and Postgres; broker restart; processor kill -9 | Asserts recovery invariants, not timing details |
 | **Assistant evaluation** | Real model on a seeded fixture world ([06 §8](06-ai-assistant.md)) | Nightly / manual only |
@@ -84,9 +84,9 @@ the committed expectation.
 | Pipeline | Trigger | Contents | Time budget |
 |----------|---------|----------|-------------|
 | **PR checks** (required) | every push to a PR | lint (ktlint, detekt, markdownlint, eslint), unit, topology + golden (×2), Testcontainers integration, contract and schema-compatibility checks, OpenAPI snapshot, Helm lint + kubeconform, Terraform fmt/validate/tflint/checkov, gitleaks, dependency review, Docker build (no push) | ≤ 12 min |
-| **Main** | merge to `main` | PR checks + E2E compose replay + Playwright smoke + image build → push to GHCR/ECR (`sha` tag) + Trivy image scan (fail on HIGH/CRITICAL with a fix available) + SBOM | ≤ 20 min |
+| **Integration** | merge to `develop`, release PR into `main` | PR checks + E2E compose replay + Playwright smoke + image build → push to GHCR/ECR (`sha` tag) + Trivy image scan (fail on HIGH/CRITICAL with a fix available) + SBOM | ≤ 20 min |
 | **Nightly** | cron | Reliability (Toxiproxy) suite, assistant evaluation (budget-capped), max-speed replay throughput, CodeQL, full dependency audit | ≤ 60 min |
-| **Release** | tag `v*` | Main pipeline artefacts promoted by digest → deploy to AWS via SSM + Helm → smoke test → automatic rollback on failure | ≤ 20 min |
+| **Release** | tag `v*` on `main` | Integration pipeline artefacts promoted by digest → deploy to AWS via SSM + Helm → smoke test → automatic rollback on failure | ≤ 20 min |
 
 ### A.5 Coverage strategy
 

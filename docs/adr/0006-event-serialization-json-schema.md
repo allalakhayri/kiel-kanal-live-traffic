@@ -16,7 +16,7 @@ provider payloads are JSON (aisstream) or text (NMEA) and are stored unchanged.
   `schemaVersion`.
 - Each event type has a JSON Schema in `libs/events`. Kotlin data classes are the producer-side
   model. Tests validate every produced event against its schema.
-- A CI check compares schemas to `main` and **fails on breaking changes** (removed or renamed fields,
+- A CI check compares schemas to the PR's base branch (`develop`) and **fails on breaking changes** (removed or renamed fields,
   type changes, newly required fields, enum value removal).
 - Consumers are tolerant readers (ignore unknown fields; unknown enum values map to `UNKNOWN`).
 - A breaking change means a new `*.v2` topic with a dual-write migration.

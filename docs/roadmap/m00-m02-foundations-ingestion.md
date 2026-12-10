@@ -131,8 +131,9 @@ the easy thing*.
   `dependabot.yml` (gradle, github-actions; docker and npm added later).
 - `.github/pull_request_template.md`, issue templates (feature, bug, decision), `CONTRIBUTING.md`,
   `.editorconfig`, `.gitattributes` (`* text=auto eol=lf`; important on Windows), `CODEOWNERS`.
-- `docs/engineering/branch-protection.md` (manual GitHub settings: require PR, required checks,
-  linear history, squash merge only).
+- `docs/engineering/branch-protection.md` (manual GitHub settings for `develop` and `main`: `develop`
+  as default branch, require PR, required checks, squash merge into `develop`, merge commits only for
+  release PRs into `main`).
 
 **3. Decisions.**
 - **Java toolchain 21 vs 25:** pick the newest LTS that the chosen Kotlin, Spring Boot and Spring AI
@@ -154,7 +155,7 @@ then remove the import). CI runs green on the PR.
 - [ ] CI time ≤ 5 min on this PR.
 - [ ] A PR titled `update stuff` fails the title check. A forbidden import fails the architecture test.
 - [ ] gitleaks, dependency review and markdownlint run on PRs.
-- [ ] Branch protection on `main` is configured and documented.
+- [ ] Branch protection on `develop` and `main` is configured and documented; `develop` is the default branch.
 
 **6. DoD+.** Screenshot of the branch-protection settings in the PR description.
 
@@ -240,7 +241,7 @@ and consumers exist. Principle: *contracts first; evolution rules enforced by CI
 - Kafka `Serde`s per event type.
 - `src/main/resources/schemas/*.schema.json` (JSON Schema 2020-12) + `examples/*.json`.
 - A schema compatibility checker (a small Kotlin tool + Gradle task `checkSchemaCompatibility`) that
-  compares against the version on `origin/main` and fails on breaking changes.
+  compares against the version on the PR's base branch (`origin/develop`) and fails on breaking changes.
 
 **3. Decisions.**
 - **Hand-written classes + schema tests vs code generation from schemas:** hand-written is simpler

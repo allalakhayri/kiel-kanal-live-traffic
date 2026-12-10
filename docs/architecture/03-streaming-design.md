@@ -206,7 +206,7 @@ in the derived pipeline. This is a hard rule, enforced by a test that runs the g
 - Within a `v1` topic, **only backward- and forward-compatible changes** are allowed: add optional
   fields, never rename, never change a type or unit, never repurpose an enum value. Readers
   ignore unknown fields, and unknown enum values map to `UNKNOWN`.
-- A CI check compares every JSON Schema in the PR to `main` and fails on breaking changes
+- A CI check compares every JSON Schema in the PR to the base branch (`develop`) and fails on breaking changes
   (PR 05).
 - A breaking change means: create a `*.v2` topic, have the producer dual-write, migrate consumers,
   stop v1 after its retention. This is documented as a runbook, not built speculatively.
