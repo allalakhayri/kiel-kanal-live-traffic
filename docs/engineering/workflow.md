@@ -58,34 +58,13 @@ Commit body: *why* the change is needed, not *what* changed (the diff shows that
   excluded). If larger, split it: refactor first (a separate PR), then the feature.
 - Refactoring is never mixed with behaviour changes in one PR.
 
-## 4. Pull request template (`.github/pull_request_template.md`, added in PR 03)
+## 4. Pull request template
 
-```markdown
-## What and why
-<!-- Problem, approach, link to the issue (Closes #) and the roadmap PR number -->
-
-## Design decisions
-<!-- Decisions made in this PR, alternatives considered, ADR links (new/updated) -->
-
-## How it was tested
-- [ ] Unit tests:
-- [ ] Topology / golden tests: <!-- explain EVERY golden-file diff -->
-- [ ] Integration tests (Testcontainers):
-- [ ] Manual verification: <!-- commands, screenshots, logs (secrets redacted) -->
-
-## Evidence
-<!-- Metrics, query plans (EXPLAIN), screenshots, demo GIF, measured numbers -->
-
-## Risk and rollout
-<!-- What could break? Migration order? Config changes? Rollback plan? -->
-
-## Checklist
-- [ ] Acceptance criteria of the roadmap PR spec are met (copy and tick them)
-- [ ] Standard Definition of Done met (docs/engineering/definition-of-done.md)
-- [ ] Docs / ADRs / runbooks updated
-- [ ] No secrets, no personal data in fixtures or logs
-- [ ] Observability: new behaviour has metrics/logs where needed
-```
+Every PR uses [`.github/pull_request_template.md`](../../.github/pull_request_template.md), which GitHub
+pre-fills automatically. Its sections: roadmap reference, what and why, design decisions, how it was
+tested, evidence, risk and rollout, the spec's acceptance criteria (copied and ticked), and a checklist
+(base branch, Definition of Done, docs/ADRs, no secrets or personal data, observability, PR size).
+Sections that do not apply say "N/A" with a reason rather than being deleted.
 
 ## 5. Code review checklist (Staff-level)
 

@@ -129,7 +129,7 @@ the easy thing*.
   superseded runs); `dependency-review`; `gitleaks`; `semantic-pull-request` (PR title follows
   Conventional Commits); markdownlint + lychee link check on `docs/**`; `codeql.yml` (weekly/nightly);
   `dependabot.yml` (gradle, github-actions; docker and npm added later).
-- `.github/pull_request_template.md`, issue templates (feature, bug, decision), `CONTRIBUTING.md`,
+- Issue templates (feature, bug, decision) (the PR template already exists since PR 01), `CONTRIBUTING.md`,
   `.editorconfig`, `.gitattributes` (`* text=auto eol=lf`; important on Windows), `CODEOWNERS`.
 - `docs/engineering/branch-protection.md` (manual GitHub settings for `develop` and `main`: `develop`
   as default branch, require PR, required checks, squash merge into `develop`, merge commits only for
