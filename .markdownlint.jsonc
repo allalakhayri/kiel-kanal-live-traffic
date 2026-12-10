@@ -5,5 +5,7 @@
   "MD013": false,
   "MD024": { "siblings_only": true },
   "MD033": false,
+  // GitHub templates (e.g. the PR template) start with a comment and an H2, not an H1.
+  "MD041": false,
   "MD060": false
 }

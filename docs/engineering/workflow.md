@@ -61,10 +61,10 @@ Commit body: *why* the change is needed, not *what* changed (the diff shows that
 ## 4. Pull request template
 
 Every PR uses [`.github/pull_request_template.md`](../../.github/pull_request_template.md), which GitHub
-pre-fills automatically. Its sections: roadmap reference, what and why, design decisions, how it was
-tested, evidence, risk and rollout, the spec's acceptance criteria (copied and ticked), and a checklist
-(base branch, Definition of Done, docs/ADRs, no secrets or personal data, observability, PR size).
-Sections that do not apply say "N/A" with a reason rather than being deleted.
+pre-fills automatically. It is deliberately short, with three sections: roadmap reference (PR number,
+milestone, closed issue), design decisions (one bullet each, with ADR links), and a checklist (base
+branch, Definition of Done, docs/ADRs, no secrets or personal data, observability, PR size). Testing
+evidence and acceptance criteria are covered by the Definition of Done item and the roadmap spec.
 
 ## 5. Code review checklist (Staff-level)
 
