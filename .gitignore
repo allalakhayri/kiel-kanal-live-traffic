@@ -1,3 +1,20 @@
 build/
 .claude/settings.local.json
 .claude/
+
+# Secrets and local environment files (never commit)
+.env
+.env.*
+!.env.example
+
+# Spike PR 02 recordings, raw archives, and generated analysis outputs (private, never commit)
+recordings/
+data/bsh-raw/
+tools/recorder/node_modules/
+tools/recorder/recordings/
+tools/analysis/output/
+tools/analysis/.venv/
+tools/analysis/__pycache__/
+*.jsonl
+*.jsonl.gz
+*.log
