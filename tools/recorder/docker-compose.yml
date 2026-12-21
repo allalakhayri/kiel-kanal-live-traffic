@@ -1,0 +1,50 @@
+# Runs both AIS spike recorders in parallel until 2026-12-31 UTC.
+# Usage:
+#   cp .env.example .env   # fill in tokens
+#   docker compose up -d openwaters                # Open Waters only
+#   docker compose --profile aisstream up -d       # Open Waters + aisstream
+
+services:
+  openwaters:
+    build: .
+    container_name: kct-spike-openwaters
+    restart: unless-stopped
+    environment:
+      AIS_PROVIDER: openwaters
+      AIS_URL: wss://ais.openwaters.io/v0/stream
+      AIS_API_KEY: ${OPENWATERS_API_KEY}
+      AIS_USER_AGENT: ${AIS_USER_AGENT:-kiel-kanal-live-traffic-spike/0.1 (https://github.com/allalakhayri/kiel-kanal-live-traffic)}
+      AIS_BOUNDING_BOXES: ${AIS_BOUNDING_BOXES:-[[[53.80,8.95],[54.50,10.30]]]}
+      AIS_MESSAGE_TYPES: ${AIS_MESSAGE_TYPES:-["PositionReport","ShipStaticData","StandardClassBPositionReport","ExtendedClassBPositionReport","StaticDataReport"]}
+      IDLE_TIMEOUT_MS: ${IDLE_TIMEOUT_MS:-120000}
+      OUTPUT_DIR: /recordings/openwaters
+    volumes:
+      - ../../recordings:/recordings
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  aisstream:
+    profiles: ["aisstream"]
+    build: .
+    container_name: kct-spike-aisstream
+    restart: unless-stopped
+    environment:
+      AIS_PROVIDER: aisstream
+      AIS_URL: wss://stream.aisstream.io/v0/stream
+      AIS_API_KEY: ${AISSTREAM_API_KEY}
+      AIS_BOUNDING_BOXES: ${AIS_BOUNDING_BOXES:-[[[53.80,8.95],[54.50,10.30]]]}
+      AIS_MESSAGE_TYPES: ${AIS_MESSAGE_TYPES:-["PositionReport","ShipStaticData","StandardClassBPositionReport","ExtendedClassBPositionReport","StaticDataReport"]}
+      IDLE_TIMEOUT_MS: ${IDLE_TIMEOUT_MS:-120000}
+      OUTPUT_DIR: /recordings/aisstream
+    volumes:
+      - ../../recordings:/recordings
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

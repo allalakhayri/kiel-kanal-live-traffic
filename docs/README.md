@@ -26,6 +26,7 @@ decision can be traced to a requirement, a risk or an ADR.
 | 13 | [engineering/learning-objectives.md](engineering/learning-objectives.md) | What to understand deeply per milestone, and how the project proves it |
 | 14 | [engineering/portfolio-strategy.md](engineering/portfolio-strategy.md) | How to present the project to German hiring managers |
 | — | [adr/](adr/) | Architecture Decision Records |
+| — | [spikes/](spikes/0001-ais-coverage.md) | Time-boxed discovery spikes (starting with PR 02 AIS coverage) |
 
 ## Epistemic labels used throughout
 
