@@ -1,0 +1,137 @@
+# Local development platform stack for Kiel Canal Live Traffic (PR 04).
+# Services:
+#   - kafka       : Official Apache Kafka 4.2.2 in single-node KRaft mode (EOS-ready)
+#   - kafka-init  : Idempotent declarative topic provisioner (from deploy/kafka/topics.yaml)
+#   - postgres    : PostgreSQL 17 + PostGIS 3.5 with pg_stat_statements enabled
+#   - kafka-ui    : Kafbat Kafka UI (optional, enable with `--profile tools`)
+#
+# Usage (from repository root):
+#   docker compose -f deploy/compose/docker-compose.yml up -d
+#   docker compose -f deploy/compose/docker-compose.yml --profile tools up -d
+#   docker compose -f deploy/compose/docker-compose.yml down -v   # full reset
+
+name: kiel-kanal-local
+
+services:
+  kafka:
+    image: apache/kafka:4.2.2
+    container_name: kct-kafka
+    restart: unless-stopped
+    ports:
+      - "${KAFKA_EXTERNAL_PORT:-9094}:9094"
+    environment:
+      # Single-node KRaft combined broker + controller
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      CLUSTER_ID: "4L6g3nShT-eMCtK--X86sw"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+
+      # Dual listeners: INTERNAL for containers (kafka:9092), EXTERNAL for host IDE apps (localhost:9094)
+      KAFKA_LISTENERS: "INTERNAL://0.0.0.0:9092,EXTERNAL://0.0.0.0:9094,CONTROLLER://0.0.0.0:9093"
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://kafka:9092,EXTERNAL://localhost:${KAFKA_EXTERNAL_PORT:-9094}"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT"
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+
+      # Single-node EOS v2 settings (required so Kafka Streams transactions do not hang)
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
+      KAFKA_MIN_INSYNC_REPLICAS: 1
+
+      # Never auto-create topics; all topics must come from deploy/kafka/topics.yaml
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: "/var/lib/kafka/data"
+      KAFKA_HEAP_OPTS: "-Xmx512m -Xms256m"
+    volumes:
+      - kct-kafka-data:/var/lib/kafka/data
+    healthcheck:
+      # Lightweight TCP probe avoids spawning a second JVM every few seconds;
+      # kafka-init separately waits for the AdminClient API to respond.
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 9092"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  kafka-init:
+    image: apache/kafka:4.2.2
+    container_name: kct-kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP_SERVER: "kafka:9092"
+      TOPICS_CATALOG: "/catalog/topics.yaml"
+      TOPICS_ENV: "local"
+      KAFKA_TOPIC_REPLICATION_FACTOR: "1"
+    volumes:
+      - ../kafka/topics.yaml:/catalog/topics.yaml:ro
+      - ../kafka/init-topics.sh:/catalog/init-topics.sh:ro
+    entrypoint: ["/bin/sh", "/catalog/init-topics.sh"]
+    restart: "no"
+
+  postgres:
+    image: postgis/postgis:17-3.5-alpine
+    container_name: kct-postgres
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-kiel_canal}"
+      POSTGRES_USER: "${POSTGRES_USER:-kct}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-kct_local_dev}"
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_preload_libraries=pg_stat_statements"
+      - "-c"
+      - "pg_stat_statements.track=all"
+      - "-c"
+      - "max_connections=100"
+    volumes:
+      - kct-postgres-data:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-kct} -d ${POSTGRES_DB:-kiel_canal}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+
+  kafka-ui:
+    image: ghcr.io/kafbat/kafka-ui:v1.5.1
+    container_name: kct-kafka-ui
+    profiles: ["tools"]
+    restart: unless-stopped
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "${KAFKA_UI_PORT:-8085}:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: "kiel-kanal-local"
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: "kafka:9092"
+      DYNAMIC_CONFIG_ENABLED: "false"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget --no-verbose --tries=1 --spider http://localhost:8080/actuator/health || exit 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  kct-kafka-data:
+    name: kct-kafka-data
+  kct-postgres-data:
+    name: kct-postgres-data

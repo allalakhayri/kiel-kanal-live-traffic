@@ -112,3 +112,24 @@ jobs:
         with:
           args: --config .lychee.toml --no-progress README.md CONTRIBUTING.md docs/
           fail: true
+
+  compose-smoke:
+    name: Local Stack (Compose Smoke)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate Docker Compose config
+        run: docker compose -f deploy/compose/docker-compose.yml config --quiet
+
+      - name: Start Kafka (KRaft), topic init, and PostGIS
+        run: docker compose -f deploy/compose/docker-compose.yml up -d --wait
+
+      - name: Verify topics, listeners, and PostGIS
+        run: python3 deploy/compose/verify-stack.py
+
+      - name: Tear down local stack
+        if: always()
+        run: docker compose -f deploy/compose/docker-compose.yml down -v

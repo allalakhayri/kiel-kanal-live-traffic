@@ -34,7 +34,7 @@ stream-table joins need no repartition topic.
 | `vessel.events.v1` | MMSI | `VesselEventV1` (domain events) | delete | 30 d | processor | api (projector) |
 | `ais.dlq.v1` | original key | original bytes + error headers | delete | 14 d | processor | humans / tooling |
 
-Topic definitions live in **one catalog file** (`deploy/kafka/topics.yaml`), rendered into:
+Topic definitions live in **one catalog file** ([`deploy/kafka/topics.yaml`](../../deploy/kafka/topics.yaml)), rendered into:
 a compose init job (PR 04), Strimzi `KafkaTopic` resources (PR 42), and test setup. Apps never
 auto-create topics (`auto.create.topics.enable=false`), so a missing topic fails fast.
 

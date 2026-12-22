@@ -36,6 +36,7 @@ Configure under **Settings → Branches** (or **Settings → Rules → Rulesets*
     - `Gitleaks Secret Scan`
     - `Dependency Review`
     - `Docs Lint & Link Check`
+    - `Local Stack (Compose Smoke)`
 - Require conversation resolution before merging: **enabled**
 - Do not allow bypassing the above settings: **enabled** (or allow admin override only for emergencies)
 - Allow force pushes: **disabled**
