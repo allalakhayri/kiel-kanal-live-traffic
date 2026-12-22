@@ -1,0 +1,32 @@
+name: Feature / Roadmap PR
+description: Track a roadmap pull request or scoped feature change
+labels: ["type:feat"]
+body:
+  - type: input
+    id: roadmap_ref
+    attributes:
+      label: Roadmap PR & Milestone
+      placeholder: "e.g., PR 05 — M1 Local platform & contracts"
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: Why does this change exist, and what user or engineering outcome does it unlock?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & Out of Scope
+      description: Concrete modules/files included and anything explicitly deferred.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      placeholder: "- [ ] Criterion 1\n- [ ] Criterion 2"
+    validations:
+      required: true

@@ -1,4 +1,13 @@
+# Gradle & Kotlin caches/outputs
+.gradle/
+.kotlin/
 build/
+**/build/
+!build-logic/
+.idea/
+*.iml
+
+# Local agent settings
 .claude/settings.local.json
 .claude/
 

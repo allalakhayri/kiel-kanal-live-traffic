@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+# Windows batch scripts require CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell scripts and Gradle wrapper script must always be LF
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Binary assets
+*.jar binary
+*.png binary
+*.gz binary
+*.zip binary
