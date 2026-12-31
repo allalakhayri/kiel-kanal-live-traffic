@@ -15,6 +15,10 @@ ships are waiting at the Brunsbüttel and Kiel-Holtenau locks.
 >
 > The stream processing, API, map and assistant described below are **planned, not built yet**.
 
+![How Kiel Canal Live Traffic works: AIS positions flow through Kafka and Kafka Streams into PostGIS and the API, producing canal events](docs/assets/how-it-works.gif)
+
+<sub>Schematic animation of the planned data flow. It is not a recording of the running system.</sub>
+
 ## What it will do
 
 | Feature | Description |
