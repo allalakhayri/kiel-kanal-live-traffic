@@ -1,5 +1,11 @@
 # Kiel Canal Live Traffic
 
+**Kurzbeschreibung (Deutsch):** Kiel Canal Live Traffic ist eine ereignisgesteuerte Plattform für den Schiffsverkehr
+im Nord-Ostsee-Kanal. Sie verarbeitet AIS-Positionsdaten mit Apache Kafka und Kafka Streams, speichert sie in
+PostgreSQL/PostGIS und stellt sie über eine Spring-Boot-API bereit. Ziel ist es, Kanaleinfahrten, Ankunftszeiten und
+Wartezeiten an den Schleusen Brunsbüttel und Kiel-Holtenau zu erkennen. Aktueller Stand: Architektur mit 16 ADRs,
+AIS-Datenanalyse, Gradle-Build mit CI und eine lokale Kafka- und PostGIS-Umgebung; die Stream-Verarbeitung folgt als Nächstes.
+
 A real-time vessel tracking and intelligence platform for the Kiel Canal (Nord-Ostsee-Kanal), one of the
 world's busiest artificial waterways. It turns raw AIS ship positions into canal-specific facts:
 which vessels are in the canal, when they entered, when they will reach the next lock or exit, and how long
