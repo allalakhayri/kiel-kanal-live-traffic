@@ -6,6 +6,7 @@ which vessels are in the canal, when they entered, when they will reach the next
 ships are waiting at the Brunsbüttel and Kiel-Holtenau locks.
 
 > **Status: early implementation.** What exists today:
+>
 > - architecture baseline, 16 architecture decision records and a 47-PR delivery roadmap ([`docs/`](docs/README.md))
 > - an AIS coverage spike that changed the design: a WebSocket recorder and a DuckDB analysis suite
 >   ([`tools/`](tools/), findings in [spike 0001](docs/spikes/0001-ais-coverage.md))
