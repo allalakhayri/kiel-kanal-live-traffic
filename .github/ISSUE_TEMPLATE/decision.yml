@@ -1,0 +1,23 @@
+name: Architecture / Design Decision
+description: Track an open question that resolves with an ADR or documented trade-off
+labels: ["type:decision"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & Question
+      description: What decision needs to be made, and what blocks on it?
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options Considered
+      description: List concrete alternatives with pros, cons, and risks.
+    validations:
+      required: true
+  - type: input
+    id: target_adr
+    attributes:
+      label: Related ADR / PR
+      placeholder: "e.g., ADR-0003 / PR 09"

@@ -5,10 +5,20 @@ world's busiest artificial waterways. It turns raw AIS ship positions into canal
 which vessels are in the canal, when they entered, when they will reach the next lock or exit, and how long
 ships are waiting at the Brunsbüttel and Kiel-Holtenau locks.
 
-> **Status: planning.** The architecture, 16 architecture decision records and a 47-PR delivery roadmap
-> are written and under review in [`docs/`](docs/README.md). Implementation starts after the roadmap
-> is approved, one reviewed pull request at a time. Nothing below is running yet; features are described
-> as planned.
+> **Status: early implementation.** What exists today:
+>
+> - architecture baseline, 16 architecture decision records and a 47-PR delivery roadmap ([`docs/`](docs/README.md))
+> - an AIS coverage spike that changed the design: a WebSocket recorder and a DuckDB analysis suite
+>   ([`tools/`](tools/), findings in [spike 0001](docs/spikes/0001-ais-coverage.md))
+> - a Gradle Kotlin multi-module build with convention plugins, architecture tests and CI quality gates
+>   (build, ktlint, detekt, Kover, Gitleaks, CodeQL)
+> - a local Docker Compose stack: Kafka (KRaft), PostGIS and declarative topic provisioning, with a smoke test
+>
+> The stream processing, API, map and assistant described below are **planned, not built yet**.
+
+![How Kiel Canal Live Traffic works: AIS positions flow through Kafka and Kafka Streams into PostGIS and the API, producing canal events](docs/assets/how-it-works.gif)
+
+<sub>Schematic animation of the planned data flow. It is not a recording of the running system.</sub>
 
 ## What it will do
 
@@ -186,8 +196,15 @@ Full roadmap with dependencies and every PR specification: [`docs/roadmap/`](doc
 
 ## Getting started
 
-Not available yet. A local stack (`docker compose up` with Kafka and PostGIS) arrives in PR 04, and the
-first end-to-end run (replayed ships on a live map) at Checkpoint A.
+Requirements: JDK 21 and Docker.
+
+```bash
+./gradlew build                                   # compile, lint, test, coverage
+docker compose -f deploy/compose/docker-compose.yml up -d   # Kafka (KRaft), PostGIS, topic provisioning
+python3 deploy/compose/verify-stack.py            # smoke test: topics, listeners, produce/consume, PostGIS
+```
+
+The first end-to-end run (replayed ships on a live map) arrives at Checkpoint A.
 
 ## Documentation
 

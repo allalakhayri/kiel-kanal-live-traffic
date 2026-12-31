@@ -1,6 +1,6 @@
 # Kiel Canal Live Traffic — Engineering Documentation
 
-> Status: **DRAFT for review** (planning phase, before any implementation).
+> Status: planning baseline. Implementation has started (PR 01–04).
 > Owner: project author. Reviewer role: Staff Engineer / architecture mentor.
 
 This folder is the planning baseline for the project. The plan is designed so that every
@@ -23,8 +23,6 @@ decision can be traced to a requirement, a risk or an ADR.
 | 10 | `roadmap/m*.md` | Full specification of every PR |
 | 11 | [engineering/workflow.md](engineering/workflow.md) | Branching, commits, PR template, review checklist, merge strategy |
 | 12 | [engineering/definition-of-done.md](engineering/definition-of-done.md) | Definition of Done + production-readiness checklist |
-| 13 | [engineering/learning-objectives.md](engineering/learning-objectives.md) | What to understand deeply per milestone, and how the project proves it |
-| 14 | [engineering/portfolio-strategy.md](engineering/portfolio-strategy.md) | How to present the project to German hiring managers |
 | — | [adr/](adr/) | Architecture Decision Records |
 | — | [spikes/](spikes/0001-ais-coverage.md) | Time-boxed discovery spikes (starting with PR 02 AIS coverage) |
 
@@ -39,10 +37,10 @@ Every non-trivial statement is tagged so a reviewer can tell facts from choices:
 
 ## External sources checked on 2026-12-10
 
-- aisstream.io documentation — https://aisstream.io/documentation
-- Open Waters AIS — https://openwaters.io/ais/ , https://openwaters.io/api/ais/ , https://openwaters.io/ais/alternatives/aisstream/
-- AISHub — https://www.aishub.net/
-- Kystverket open AIS — https://www.kystverket.no/en/sea-transport-and-ports/ais/access-to-ais-data/
-- BSH Kiel AIS datasets (GDI-DE Geodatenkatalog) — e.g. https://gdk.gdi-de.org/geonetwork/srv/api/records/601c4f55-d64a-4d5d-b01a-25b1ee961e2a (catalogue was unreliable to fetch; details partly from search snippets)
-- AIS-catcher — https://github.com/jvde-github/AIS-catcher , https://jvde-github.github.io/AIS-catcher-docs/
-- Spring AI / Spring Boot project pages — https://spring.io/projects/spring-ai , https://spring.io/projects/spring-boot
+- aisstream.io documentation — <https://aisstream.io/documentation>
+- Open Waters AIS — <https://openwaters.io/ais/> , <https://openwaters.io/api/ais/> , <https://openwaters.io/ais/alternatives/aisstream/>
+- AISHub — <https://www.aishub.net/>
+- Kystverket open AIS — <https://www.kystverket.no/en/sea-transport-and-ports/ais/access-to-ais-data/>
+- BSH Kiel AIS datasets (GDI-DE Geodatenkatalog) — e.g. <https://gdk.gdi-de.org/geonetwork/srv/api/records/601c4f55-d64a-4d5d-b01a-25b1ee961e2a> (catalogue was unreliable to fetch; details partly from search snippets)
+- AIS-catcher — <https://github.com/jvde-github/AIS-catcher> , <https://jvde-github.github.io/AIS-catcher-docs/>
+- Spring AI / Spring Boot project pages — <https://spring.io/projects/spring-ai> , <https://spring.io/projects/spring-boot>

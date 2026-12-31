@@ -1,0 +1,22 @@
+# Lychee link checker configuration (used by .github/workflows/ci.yml)
+no_progress = true
+scheme = ["http", "https"]
+timeout = 20
+max_retries = 2
+
+# Exclude local/example placeholders and external portals that block automated CI bots
+exclude = [
+  "^https?://localhost",
+  "^https?://127\\.0\\.0\\.1",
+  "^https://gdk\\.gdi-de\\.org/",
+  "^https://aisstream\\.io/",
+  "^https://www\\.aishub\\.net/",
+  "^https://openwaters\\.io/",
+]
+
+# Ignore target directories created by later PRs and gitignored folders
+exclude_path = [
+  "build",
+  "tools/recorder/node_modules",
+  "tools/analysis/.venv",
+]
