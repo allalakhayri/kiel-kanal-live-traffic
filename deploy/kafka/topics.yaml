@@ -1,0 +1,74 @@
+# Single source of truth for all Kafka topics (ADR-0005, docs/architecture/03-streaming-design.md §2).
+# Consumed by:
+#   - deploy/kafka/init-topics.sh (local Docker Compose init job, PR 04)
+#   - libs/events TopicNames validation (PR 05)
+#   - deploy/helm/kiel-canal Strimzi KafkaTopic templates (PR 42)
+#
+# Partition count MUST NOT be changed in-place (breaks MMSI co-partitioning and Streams state).
+# Any breaking change requires a new *.v2 topic.
+
+version: 1
+defaults:
+  partitions: 6
+  replicationFactor: 1 # Overridden to 3 in multi-broker clusters
+
+topics:
+  - name: ais.raw.v1
+    partitions: 6
+    description: Unchanged provider payloads keyed by MMSI (nullable -> partition 0)
+    config:
+      cleanup.policy: delete
+      retention.ms: 604800000 # 7 d (cloud default)
+      compression.type: zstd
+    localOverrides:
+      retention.ms: 259200000 # 3 d (local dev)
+
+  - name: ais.position.v1
+    partitions: 6
+    description: Validated, deduplicated, order-guarded VesselPositionV1 reports
+    config:
+      cleanup.policy: delete
+      retention.ms: 259200000 # 3 d
+      compression.type: zstd
+
+  - name: ais.static.v1
+    partitions: 6
+    description: Individual VesselStaticReportV1 messages (Types 5, 19, 24A/B)
+    config:
+      cleanup.policy: delete
+      retention.ms: 259200000 # 3 d
+      compression.type: zstd
+
+  - name: vessel.static.v1
+    partitions: 6
+    description: Merged latest static vessel metadata (VesselStaticV1, compacted)
+    config:
+      cleanup.policy: compact
+      min.compaction.lag.ms: 60000 # 1 min
+      delete.retention.ms: 86400000 # 24 h for tombstones
+      compression.type: zstd
+
+  - name: vessel.state.v1
+    partitions: 6
+    description: Latest derived VesselStateV1 or eviction tombstone (compacted)
+    config:
+      cleanup.policy: compact
+      min.compaction.lag.ms: 60000 # 1 min
+      delete.retention.ms: 86400000 # 24 h for tombstones
+      compression.type: zstd
+
+  - name: vessel.events.v1
+    partitions: 6
+    description: Domain lifecycle events (transits, lock waits, feed gaps)
+    config:
+      cleanup.policy: delete
+      retention.ms: 2592000000 # 30 d
+      compression.type: zstd
+
+  - name: ais.dlq.v1
+    partitions: 6
+    description: Unparseable or invalid raw records with error headers
+    config:
+      cleanup.policy: delete
+      retention.ms: 1209600000 # 14 d
+      compression.type: zstd

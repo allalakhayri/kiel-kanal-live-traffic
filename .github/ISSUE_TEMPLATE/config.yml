@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Roadmap & PR Specifications
+    url: https://github.com/allalakhayri/kiel-kanal-live-traffic/tree/develop/docs/roadmap
+    about: Check existing PR specifications before opening a new feature issue.
