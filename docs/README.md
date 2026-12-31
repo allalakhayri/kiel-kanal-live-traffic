@@ -37,10 +37,10 @@ Every non-trivial statement is tagged so a reviewer can tell facts from choices:
 
 ## External sources checked on 2026-12-10
 
-- aisstream.io documentation — https://aisstream.io/documentation
-- Open Waters AIS — https://openwaters.io/ais/ , https://openwaters.io/api/ais/ , https://openwaters.io/ais/alternatives/aisstream/
-- AISHub — https://www.aishub.net/
-- Kystverket open AIS — https://www.kystverket.no/en/sea-transport-and-ports/ais/access-to-ais-data/
-- BSH Kiel AIS datasets (GDI-DE Geodatenkatalog) — e.g. https://gdk.gdi-de.org/geonetwork/srv/api/records/601c4f55-d64a-4d5d-b01a-25b1ee961e2a (catalogue was unreliable to fetch; details partly from search snippets)
-- AIS-catcher — https://github.com/jvde-github/AIS-catcher , https://jvde-github.github.io/AIS-catcher-docs/
-- Spring AI / Spring Boot project pages — https://spring.io/projects/spring-ai , https://spring.io/projects/spring-boot
+- aisstream.io documentation — <https://aisstream.io/documentation>
+- Open Waters AIS — <https://openwaters.io/ais/> , <https://openwaters.io/api/ais/> , <https://openwaters.io/ais/alternatives/aisstream/>
+- AISHub — <https://www.aishub.net/>
+- Kystverket open AIS — <https://www.kystverket.no/en/sea-transport-and-ports/ais/access-to-ais-data/>
+- BSH Kiel AIS datasets (GDI-DE Geodatenkatalog) — e.g. <https://gdk.gdi-de.org/geonetwork/srv/api/records/601c4f55-d64a-4d5d-b01a-25b1ee961e2a> (catalogue was unreliable to fetch; details partly from search snippets)
+- AIS-catcher — <https://github.com/jvde-github/AIS-catcher> , <https://jvde-github.github.io/AIS-catcher-docs/>
+- Spring AI / Spring Boot project pages — <https://spring.io/projects/spring-ai> , <https://spring.io/projects/spring-boot>
